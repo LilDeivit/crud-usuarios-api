@@ -24,8 +24,9 @@ const totalUsuarios = document.querySelector("#totalUsuarios");
 const estadoCarga = document.querySelector("#estadoCarga");
 const mensajeAlerta = document.querySelector("#mensajeAlerta");
 
-// Arreglo en memoria para sincronizar el estado local con la vista
+// Arreglo en memoria y contador local para IDs nuevos simulados
 let listaUsuarios = [];
+let contadorIdLocal = 11;
 
 // Muestra un mensaje visual de exito o error en el banner superior
 function mostrarAlerta(texto, tipo = "exito") {
@@ -55,7 +56,7 @@ function renderizarUsuarios(usuarios) {
   });
 }
 
-// Construye el nodo HTML de una tarjeta individual con los datos del usuario
+// Construye el nodo HTML de una tarjeta individual y enlaza su evento de edicion
 function crearTarjeta(usuario) {
   const tarjeta = document.createElement("article");
   tarjeta.className = "tarjeta";
@@ -79,6 +80,8 @@ function crearTarjeta(usuario) {
       <button type="button" class="btn btn-eliminar">Eliminar</button>
     </div>
   `;
+
+  tarjeta.querySelector(".btn-editar").addEventListener("click", () => cargarEnFormulario(usuario));
 
   return tarjeta;
 }
@@ -132,6 +135,99 @@ function buscarPorId() {
   obtenerUsuarios(`${API_URL}/${id}`);
 }
 
+// CREATE (POST): Envia un nuevo registro JSON a la API y lo agrega al inicio del DOM
+async function crearUsuario(datosFormulario) {
+  estadoCarga.textContent = "Enviando registro (POST)...";
+
+  try {
+    const respuesta = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(datosFormulario),
+    });
+
+    if (!respuesta.ok) {
+      throw new Error(`Error HTTP ${respuesta.status} al crear el usuario.`);
+    }
+
+    const creado = await respuesta.json();
+    const nuevoRegistro = {
+      ...datosFormulario,
+      id: creado.id && !listaUsuarios.some((u) => u.id === creado.id) ? creado.id : contadorIdLocal++,
+    };
+
+    listaUsuarios.unshift(nuevoRegistro);
+    renderizarUsuarios(listaUsuarios);
+    resetearFormulario();
+    mostrarAlerta(`Usuario "${nuevoRegistro.name}" creado con éxito (HTTP ${respuesta.status}).`, "exito");
+  } catch (error) {
+    console.error("Error en POST:", error);
+    mostrarAlerta(`Error al crear usuario: ${error.message}`, "error");
+  } finally {
+    estadoCarga.textContent = "";
+  }
+}
+
+// Carga los datos de la tarjeta seleccionada dentro del formulario para editarlos
+function cargarEnFormulario(usuario) {
+  inputIdEditar.value = usuario.id;
+  inputNombre.value = usuario.name;
+  inputUsername.value = usuario.username;
+  inputEmail.value = usuario.email;
+  inputTelefono.value = usuario.phone;
+  inputCiudad.value = usuario.address?.city || "";
+  inputSitioWeb.value = usuario.website || "";
+
+  tituloFormulario.textContent = `Editando usuario (ID: ${usuario.id})`;
+  btnGuardar.textContent = "Actualizar usuario";
+  btnCancelarEdicion.classList.remove("oculto");
+  formUsuario.scrollIntoView({ behavior: "smooth" });
+}
+
+// UPDATE (PUT): Envia los cambios de un usuario existente y actualiza su tarjeta en pantalla
+async function actualizarUsuario(id, datosFormulario) {
+  estadoCarga.textContent = "Actualizando registro (PUT)...";
+
+  try {
+    const idEndpoint = id <= 10 ? id : 1;
+    const respuesta = await fetch(`${API_URL}/${idEndpoint}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ id, ...datosFormulario }),
+    });
+
+    if (!respuesta.ok) {
+      throw new Error(`Error HTTP ${respuesta.status} al actualizar.`);
+    }
+
+    const actualizado = await respuesta.json();
+    const registroFinal = { ...actualizado, ...datosFormulario, id };
+
+    listaUsuarios = listaUsuarios.map((u) => (u.id === id ? registroFinal : u));
+    renderizarUsuarios(listaUsuarios);
+    resetearFormulario();
+    mostrarAlerta(`Usuario ID ${id} actualizado correctamente (HTTP ${respuesta.status}).`, "exito");
+  } catch (error) {
+    console.error("Error en PUT:", error);
+    mostrarAlerta(`Error al actualizar usuario: ${error.message}`, "error");
+  } finally {
+    estadoCarga.textContent = "";
+  }
+}
+
+// Restaura el formulario al modo inicial de registro
+function resetearFormulario() {
+  formUsuario.reset();
+  inputIdEditar.value = "";
+  tituloFormulario.textContent = "Registrar nuevo usuario";
+  btnGuardar.textContent = "Guardar usuario";
+  btnCancelarEdicion.classList.add("oculto");
+}
+
 // Vacia el contenedor de tarjetas, los contadores y las alertas activas
 function limpiarVista() {
   listaUsuarios = [];
@@ -142,7 +238,30 @@ function limpiarVista() {
   ocultarAlerta();
 }
 
-// Asignacion de eventos iniciales de consulta
+// Maneja el envio del formulario diferenciando entre creacion (POST) y edicion (PUT)
+formUsuario.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const payload = {
+    name: inputNombre.value.trim(),
+    username: inputUsername.value.trim(),
+    email: inputEmail.value.trim(),
+    phone: inputTelefono.value.trim(),
+    address: {
+      city: inputCiudad.value.trim(),
+    },
+    website: inputSitioWeb.value.trim() || "ejemplo.com",
+  };
+
+  const idEditar = Number(inputIdEditar.value);
+  if (idEditar) {
+    actualizarUsuario(idEditar, payload);
+  } else {
+    crearUsuario(payload);
+  }
+});
+
+btnCancelarEdicion.addEventListener("click", resetearFormulario);
 btnCargar.addEventListener("click", () => obtenerUsuarios(API_URL));
 btnBuscar.addEventListener("click", buscarPorId);
 btnLimpiar.addEventListener("click", limpiarVista);
