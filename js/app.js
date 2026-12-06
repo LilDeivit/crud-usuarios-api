@@ -200,8 +200,6 @@ async function actualizarUsuario(id, datosFormulario) {
   } catch (error) {
     console.error("Error al actualizar:", error);
     mostrarAlerta(error.message, "error");
-<<<<<<< .merge_file_cd3Yl9
-=======
   } finally {
     estadoCarga.textContent = "";
   }
@@ -233,7 +231,6 @@ async function eliminarUsuario(id, nombre) {
   } catch (error) {
     console.error("Error al eliminar:", error);
     mostrarAlerta(error.message, "error");
->>>>>>> .merge_file_QZY2iL
   } finally {
     estadoCarga.textContent = "";
   }
