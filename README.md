@@ -1,11 +1,11 @@
-# Gestion CRUD de Usuarios - API REST
+# Gestion de Usuarios - API REST
 
-Aplicacion web cliente desarrollada con HTML5, CSS3 y JavaScript puro (Vanilla JS) que consume la API REST publica JSONPlaceholder e implementa las cuatro operaciones fundamentales de un CRUD: Consultar (GET), Crear (POST), Actualizar (PUT) y Eliminar (DELETE).
+Aplicacion web cliente que consume la API de JSONPlaceholder mediante Fetch para listar, buscar, registrar, editar y eliminar usuarios.
 
-## Estructura del Proyecto
+## Estructura
 
 ```text
-crud-usuarios-api/
+crud-usuario-api/
 ├── index.html
 ├── css/
 │   └── estilos.css

@@ -1,11 +1,9 @@
-/* Reinicio basico de margenes y modelo de caja */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-/* Estilos generales del cuerpo de la pagina */
 body {
   font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
   background-color: #f3f4f6;
@@ -14,13 +12,11 @@ body {
   padding: 1.5rem 1rem;
 }
 
-/* Contenedor centrado de ancho maximo */
 .contenedor {
   max-width: 1050px;
   margin: 0 auto;
 }
 
-/* Estilos del encabezado principal */
 .encabezado {
   text-align: center;
   margin-bottom: 1.5rem;
@@ -31,12 +27,6 @@ body {
   color: #111827;
 }
 
-.encabezado p {
-  color: #4b5563;
-  margin-top: 0.35rem;
-}
-
-/* Estilos para las alertas dinamicas de exito y error */
 .alerta {
   padding: 0.85rem 1rem;
   border-radius: 8px;
@@ -57,12 +47,10 @@ body {
   border-color: #fca5a5;
 }
 
-/* Clase utilitaria para ocultar elementos en la interfaz */
 .oculto {
   display: none !important;
 }
 
-/* Tarjetas blancas para los paneles de formulario y controles */
 .panel-formulario,
 .panel-controles {
   background: #ffffff;
@@ -78,7 +66,6 @@ body {
   color: #111827;
 }
 
-/* Cuadricula responsiva para los campos del formulario */
 .grid-campos {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -117,7 +104,6 @@ body {
   flex-wrap: wrap;
 }
 
-/* Distribucion flexible de los botones de consulta y busqueda */
 .panel-controles {
   display: flex;
   justify-content: space-between;
@@ -133,7 +119,6 @@ body {
   flex-wrap: wrap;
 }
 
-/* Estilos base y variantes de color para los botones */
 .btn {
   padding: 0.55rem 1rem;
   border: none;
@@ -168,7 +153,6 @@ body {
   color: #ffffff;
 }
 
-/* Barra superior de estado y contador de usuarios */
 .barra-estado {
   display: flex;
   justify-content: space-between;
@@ -177,7 +161,6 @@ body {
   color: #374151;
 }
 
-/* Cuadricula responsiva y diseno individual de cada tarjeta de usuario */
 .grid-usuarios {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
@@ -213,7 +196,6 @@ body {
   font-size: 0.9rem;
 }
 
-/* Contenedor de botones Editar y Eliminar dentro de cada tarjeta */
 .tarjeta-acciones {
   margin-top: 0.75rem;
   padding-top: 0.65rem;
