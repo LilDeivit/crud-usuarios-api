@@ -1,0 +1,229 @@
+/* Reinicio basico de margenes y modelo de caja */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Estilos generales del cuerpo de la pagina */
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background-color: #f3f4f6;
+  color: #1f2937;
+  line-height: 1.5;
+  padding: 1.5rem 1rem;
+}
+
+/* Contenedor centrado de ancho maximo */
+.contenedor {
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+/* Estilos del encabezado principal */
+.encabezado {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.encabezado h1 {
+  font-size: 1.8rem;
+  color: #111827;
+}
+
+.encabezado p {
+  color: #4b5563;
+  margin-top: 0.35rem;
+}
+
+/* Estilos para las alertas dinamicas de exito y error */
+.alerta {
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.alerta.exito {
+  background-color: #dcfce7;
+  color: #166534;
+  border-color: #86efac;
+}
+
+.alerta.error {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border-color: #fca5a5;
+}
+
+/* Clase utilitaria para ocultar elementos en la interfaz */
+.oculto {
+  display: none !important;
+}
+
+/* Tarjetas blancas para los paneles de formulario y controles */
+.panel-formulario,
+.panel-controles {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 1.25rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  margin-bottom: 1.25rem;
+}
+
+.panel-formulario h2 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: #111827;
+}
+
+/* Cuadricula responsiva para los campos del formulario */
+.grid-campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.9rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.campo label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.campo input,
+.grupo-busqueda input {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.campo input:focus,
+.grupo-busqueda input:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.acciones-form {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+/* Distribucion flexible de los botones de consulta y busqueda */
+.panel-controles {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.grupo-botones,
+.grupo-busqueda {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+/* Estilos base y variantes de color para los botones */
+.btn {
+  padding: 0.55rem 1rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.btn-primario {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.btn-secundario {
+  background-color: #e5e7eb;
+  color: #1f2937;
+}
+
+.btn-editar {
+  background-color: #f59e0b;
+  color: #111827;
+}
+
+.btn-eliminar {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+/* Barra superior de estado y contador de usuarios */
+.barra-estado {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+/* Cuadricula responsiva y diseno individual de cada tarjeta de usuario */
+.grid-usuarios {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+  gap: 1rem;
+}
+
+.tarjeta {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 1.15rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.tarjeta h3 {
+  font-size: 1.15rem;
+  color: #111827;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 0.4rem;
+}
+
+.tarjeta p {
+  font-size: 0.92rem;
+}
+
+.tarjeta a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Contenedor de botones Editar y Eliminar dentro de cada tarjeta */
+.tarjeta-acciones {
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid #f3f4f6;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.tarjeta-acciones .btn {
+  flex: 1;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.85rem;
+}
