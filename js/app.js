@@ -1,7 +1,5 @@
-// URL base del recurso de usuarios en la API REST
 const API_URL = "https://jsonplaceholder.typicode.com/users";
 
-// Referencias a los elementos del formulario en el DOM
 const formUsuario = document.querySelector("#formUsuario");
 const tituloFormulario = document.querySelector("#tituloFormulario");
 const inputIdEditar = document.querySelector("#usuarioIdEditar");
@@ -14,7 +12,6 @@ const inputSitioWeb = document.querySelector("#sitioWeb");
 const btnGuardar = document.querySelector("#btnGuardar");
 const btnCancelarEdicion = document.querySelector("#btnCancelarEdicion");
 
-// Referencias a los controles de consulta y contenedores de salida
 const btnCargar = document.querySelector("#btnCargar");
 const btnLimpiar = document.querySelector("#btnLimpiar");
 const btnBuscar = document.querySelector("#btnBuscar");
@@ -24,26 +21,22 @@ const totalUsuarios = document.querySelector("#totalUsuarios");
 const estadoCarga = document.querySelector("#estadoCarga");
 const mensajeAlerta = document.querySelector("#mensajeAlerta");
 
-// Arreglo en memoria y contador local para IDs nuevos simulados
 let listaUsuarios = [];
 let contadorIdLocal = 11;
 
-// Muestra un mensaje visual de exito o error en el banner superior
 function mostrarAlerta(texto, tipo = "exito") {
   mensajeAlerta.textContent = texto;
   mensajeAlerta.className = `alerta ${tipo}`;
 }
 
-// Oculta y limpia el banner de notificaciones
 function ocultarAlerta() {
   mensajeAlerta.className = "alerta oculto";
   mensajeAlerta.textContent = "";
 }
 
-// Recorre el arreglo recibido y dibuja todas las tarjetas en el DOM
 function renderizarUsuarios(usuarios) {
   contenedor.innerHTML = "";
-  totalUsuarios.textContent = `Total de usuarios en vista: ${usuarios.length}`;
+  totalUsuarios.textContent = `Usuarios en vista: ${usuarios.length}`;
 
   if (usuarios.length === 0) {
     contenedor.innerHTML = "<p>No hay usuarios para mostrar.</p>";
@@ -56,7 +49,6 @@ function renderizarUsuarios(usuarios) {
   });
 }
 
-// Construye el nodo HTML de una tarjeta individual y enlaza su evento de edicion
 function crearTarjeta(usuario) {
   const tarjeta = document.createElement("article");
   tarjeta.className = "tarjeta";
@@ -86,38 +78,35 @@ function crearTarjeta(usuario) {
   return tarjeta;
 }
 
-// READ (GET): Consulta todos los usuarios o un registro puntual desde la API
 async function obtenerUsuarios(endpoint = API_URL) {
-  estadoCarga.textContent = "Consultando API...";
+  estadoCarga.textContent = "Cargando...";
   ocultarAlerta();
 
   try {
     const respuesta = await fetch(endpoint);
 
     if (!respuesta.ok) {
-      throw new Error(`Error HTTP ${respuesta.status}: recurso no encontrado.`);
+      throw new Error(`Error ${respuesta.status}: usuario no encontrado.`);
     }
 
     const datos = await respuesta.json();
     listaUsuarios = Array.isArray(datos) ? datos : [datos];
     renderizarUsuarios(listaUsuarios);
-    mostrarAlerta("Consulta realizada correctamente (GET).", "exito");
   } catch (error) {
-    console.error("Error en GET:", error);
+    console.error("Error al consultar:", error);
     listaUsuarios = [];
     contenedor.innerHTML = "";
     totalUsuarios.textContent = "";
-    mostrarAlerta(`No se pudieron obtener los datos: ${error.message}`, "error");
+    mostrarAlerta(error.message, "error");
   } finally {
     estadoCarga.textContent = "";
   }
 }
 
-// Filtra y consulta un usuario especifico por su identificador numerico
 function buscarPorId() {
   const id = Number(inputIdBuscar.value.trim());
   if (!id || id < 1) {
-    mostrarAlerta("Ingresa un ID numérico válido mayor a 0.", "error");
+    mostrarAlerta("Ingresa un ID válido mayor a 0.", "error");
     return;
   }
 
@@ -125,7 +114,6 @@ function buscarPorId() {
     const local = listaUsuarios.find((u) => u.id === id);
     if (local) {
       renderizarUsuarios([local]);
-      mostrarAlerta(`Usuario local ID ${id} encontrado.`, "exito");
     } else {
       mostrarAlerta(`No existe un usuario con ID ${id}.`, "error");
     }
@@ -135,9 +123,8 @@ function buscarPorId() {
   obtenerUsuarios(`${API_URL}/${id}`);
 }
 
-// CREATE (POST): Envia un nuevo registro JSON a la API y lo agrega al inicio del DOM
 async function crearUsuario(datosFormulario) {
-  estadoCarga.textContent = "Enviando registro (POST)...";
+  estadoCarga.textContent = "Guardando...";
 
   try {
     const respuesta = await fetch(API_URL, {
@@ -149,7 +136,7 @@ async function crearUsuario(datosFormulario) {
     });
 
     if (!respuesta.ok) {
-      throw new Error(`Error HTTP ${respuesta.status} al crear el usuario.`);
+      throw new Error(`Error ${respuesta.status} al guardar el usuario.`);
     }
 
     const creado = await respuesta.json();
@@ -161,16 +148,15 @@ async function crearUsuario(datosFormulario) {
     listaUsuarios.unshift(nuevoRegistro);
     renderizarUsuarios(listaUsuarios);
     resetearFormulario();
-    mostrarAlerta(`Usuario "${nuevoRegistro.name}" creado con éxito (HTTP ${respuesta.status}).`, "exito");
+    mostrarAlerta(`Usuario "${nuevoRegistro.name}" registrado correctamente.`, "exito");
   } catch (error) {
-    console.error("Error en POST:", error);
-    mostrarAlerta(`Error al crear usuario: ${error.message}`, "error");
+    console.error("Error al crear:", error);
+    mostrarAlerta(error.message, "error");
   } finally {
     estadoCarga.textContent = "";
   }
 }
 
-// Carga los datos de la tarjeta seleccionada dentro del formulario para editarlos
 function cargarEnFormulario(usuario) {
   inputIdEditar.value = usuario.id;
   inputNombre.value = usuario.name;
@@ -180,15 +166,14 @@ function cargarEnFormulario(usuario) {
   inputCiudad.value = usuario.address?.city || "";
   inputSitioWeb.value = usuario.website || "";
 
-  tituloFormulario.textContent = `Editando usuario (ID: ${usuario.id})`;
-  btnGuardar.textContent = "Actualizar usuario";
+  tituloFormulario.textContent = `Editar usuario (ID: ${usuario.id})`;
+  btnGuardar.textContent = "Actualizar";
   btnCancelarEdicion.classList.remove("oculto");
   formUsuario.scrollIntoView({ behavior: "smooth" });
 }
 
-// UPDATE (PUT): Envia los cambios de un usuario existente y actualiza su tarjeta en pantalla
 async function actualizarUsuario(id, datosFormulario) {
-  estadoCarga.textContent = "Actualizando registro (PUT)...";
+  estadoCarga.textContent = "Actualizando...";
 
   try {
     const idEndpoint = id <= 10 ? id : 1;
@@ -201,7 +186,7 @@ async function actualizarUsuario(id, datosFormulario) {
     });
 
     if (!respuesta.ok) {
-      throw new Error(`Error HTTP ${respuesta.status} al actualizar.`);
+      throw new Error(`Error ${respuesta.status} al actualizar.`);
     }
 
     const actualizado = await respuesta.json();
@@ -210,25 +195,23 @@ async function actualizarUsuario(id, datosFormulario) {
     listaUsuarios = listaUsuarios.map((u) => (u.id === id ? registroFinal : u));
     renderizarUsuarios(listaUsuarios);
     resetearFormulario();
-    mostrarAlerta(`Usuario ID ${id} actualizado correctamente (HTTP ${respuesta.status}).`, "exito");
+    mostrarAlerta(`Usuario "${registroFinal.name}" actualizado correctamente.`, "exito");
   } catch (error) {
-    console.error("Error en PUT:", error);
-    mostrarAlerta(`Error al actualizar usuario: ${error.message}`, "error");
+    console.error("Error al actualizar:", error);
+    mostrarAlerta(error.message, "error");
   } finally {
     estadoCarga.textContent = "";
   }
 }
 
-// Restaura el formulario al modo inicial de registro
 function resetearFormulario() {
   formUsuario.reset();
   inputIdEditar.value = "";
-  tituloFormulario.textContent = "Registrar nuevo usuario";
-  btnGuardar.textContent = "Guardar usuario";
+  tituloFormulario.textContent = "Nuevo usuario";
+  btnGuardar.textContent = "Guardar";
   btnCancelarEdicion.classList.add("oculto");
 }
 
-// Vacia el contenedor de tarjetas, los contadores y las alertas activas
 function limpiarVista() {
   listaUsuarios = [];
   contenedor.innerHTML = "";
@@ -238,7 +221,6 @@ function limpiarVista() {
   ocultarAlerta();
 }
 
-// Maneja el envio del formulario diferenciando entre creacion (POST) y edicion (PUT)
 formUsuario.addEventListener("submit", (e) => {
   e.preventDefault();
 
@@ -266,5 +248,4 @@ btnCargar.addEventListener("click", () => obtenerUsuarios(API_URL));
 btnBuscar.addEventListener("click", buscarPorId);
 btnLimpiar.addEventListener("click", limpiarVista);
 
-// Ejecuta la carga inicial al abrir la pagina
 obtenerUsuarios(API_URL);
